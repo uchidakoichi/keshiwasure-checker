@@ -1,0 +1,28 @@
+{
+  "name": "keshiwasure-checker",
+  "version": "0.9.13",
+  "private": true,
+  "description": "公開・メール添付の前に、見た目では分からない情報を見つけて整え、消えたことを確かめる（ブラウザの中だけで動く）",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "stage": "node tools/stage.mjs",
+    "pack": "npm run build && node tools/stage.mjs && node tools/fixtures/make-pc-samples.ts local/stage/KeshiwasureChecker/見本 && node tools/pack.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.4.299",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "fflate": "0.8.3"
+  }
+}

@@ -1,0 +1,101 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+:root { --ink: #1a1a1a; --sub: #555; --line: #c8c8c8; --bg: #fafaf7; --accent: #0b5cad; --ok: #1d6b2f; --ng: #b3261e; --warn-bg: #fff6d6; font-size: 100%; }
+/* 開け閉めする所（はじめての方へ・設定・説明書）は、行全体を押せるボタンの見た目にする。小さな ▼ だけを押す所に見せない */
+details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .4rem .75rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff; font-weight: bold; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▶"; color: var(--accent); font-size: 1rem; }
+details[open] > summary::before { content: "▼"; }
+details > summary:hover, details > summary:focus-visible { border-color: var(--accent); background: #eef4fb; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", sans-serif; font-size: 1rem; line-height: 1.7; }
+#app { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin: 0 0 .5rem; word-break: break-all; }
+h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+.notice { border-left: .35rem solid #c99a00; background: var(--warn-bg); padding: .5rem 1rem; margin: 1rem 0; }
+.notice p { margin: .25rem 0; }
+.intro { background: #fff; border: 1px solid var(--line); border-radius: .5rem; padding: .5rem 1.25rem; margin: 1rem 0; }
+.intro h2 { font-size: 1.05rem; margin: 1rem 0 .25rem; }
+.intro ul, .intro ol { margin: .25rem 0; padding-left: 1.5rem; }
+.intro-steps { list-style: none; padding-left: 0; }
+.intro-steps li { border-left: .3rem solid var(--accent); padding: .1rem .75rem; margin: .5rem 0; }
+.intro-steps p { margin: .1rem 0; }
+@media print { .intro { display: none; } }
+.drop { border: 2px dashed var(--line); border-radius: .5rem; padding: 1.5rem; text-align: center; background: #fff; }
+.drop.over { border-color: var(--accent); background: #eef5fc; }
+.small { font-size: .9rem; color: var(--sub); }
+.button, button { display: inline-block; min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: .5rem; border: 1px solid var(--accent); background: #fff; color: var(--accent); font: inherit; cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 4px solid #000; outline-offset: 2px; box-shadow: 0 0 0 2px #ffd43d; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.file { background: #fff; border: 1px solid var(--line); border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+.findings { list-style: none; padding: 0; }
+.findings li { border-top: 1px solid #eee; padding: .5rem 0; }
+.why, .where { margin: .1rem 0 0 1.75rem; color: var(--sub); font-size: .95rem; }
+.sev { display: inline-flex; align-items: center; gap: .4rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .9rem; border: 1px solid; min-width: 5.8em; }
+/* 目盛り：3 本の棒の高さを順に上げ、塗った本数で重さを示す */
+.sev-meter { display: inline-flex; align-items: flex-end; gap: 2px; height: 1.1em; }
+.sev-meter i { display: block; width: .42em; border: 1px solid currentColor; border-radius: 1px; }
+.sev-meter i:nth-child(1) { height: 40%; }
+.sev-meter i:nth-child(2) { height: 70%; }
+.sev-meter i:nth-child(3) { height: 100%; }
+.sev-meter i.on { background: currentColor; }
+.sev-info { color: var(--sub); border-color: var(--sub); }
+.sev-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin: .25rem 0 .75rem; padding: .4rem .6rem; border: 1px dashed var(--line); border-radius: .4rem; }
+.sev-legend-title { font-weight: bold; }
+.sev-legend-item { display: inline-flex; align-items: center; gap: .4rem; }
+.sev-high { color: var(--ng); border-color: var(--ng); background: #fdecea; font-weight: bold; }
+.not-found { color: var(--ok); }
+.sev-check { color: #7a5b00; border-color: #7a5b00; }
+.result { border-top: 2px solid var(--line); margin-top: 1rem; padding-top: .75rem; }
+.msg-ok { color: var(--ok); font-weight: bold; }
+.msg-error { color: var(--ng); font-weight: bold; }
+footer { margin-top: 2rem; color: var(--sub); font-size: .9rem; }
+.msg-warn { color: #7a5b00; font-weight: bold; }
+.thumbs-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-start; }
+.thumbs figure { margin: 0; }
+.thumb { max-width: 240px; max-height: 240px; border: 1px solid #999; display: block; }
+.save-name { width: min(40rem, 100%); font: inherit; padding: 0.3rem; }
+.settings { margin: 1rem 0; }
+.settings textarea { width: min(40rem, 100%); font: inherit; display: block; }
+.batch { background: #fff; border: 1px solid var(--line); border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+.batch-buttons button { margin: .25rem 0; }
+.record-meta-form label { display: inline-block; min-width: 18rem; }
+.record-meta-form input { width: min(24rem, 100%); font: inherit; padding: .3rem; }
+.record table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; font-size: .95rem; }
+.record th, .record td { border: 1px solid var(--line); padding: .25rem .5rem; text-align: left; vertical-align: top; }
+.record th[scope="row"] { width: 12rem; background: #f3f3ef; font-weight: normal; }
+.record thead th { background: #f3f3ef; }
+.record td.num { text-align: right; white-space: nowrap; }
+.record td.hash { font-family: "BIZ UDGothic", Consolas, monospace; font-size: .8rem; word-break: break-all; }
+.record-file h3 { word-break: break-all; margin-top: 1.25rem; }
+@page { size: A4 portrait; margin: 15mm; }
+@media print {
+  body { background: #fff; font-size: 10.5pt; }
+  #app { max-width: none; padding: 0; }
+  .no-print { display: none !important; }
+  .record table { font-size: 9pt; }
+  .record tr { break-inside: avoid; }
+  .record-file h3 { break-after: avoid; }
+}
+html.font-large { font-size: 112.5%; }
+html.font-xlarge { font-size: 125%; }
+button.danger { background: var(--ng); border-color: var(--ng); color: #fff; }
+.header-buttons button { margin: .25rem 0; }
+.exit-confirm { border: 2px solid #c99a00; border-radius: .5rem; padding: .5rem 1rem; background: var(--warn-bg); }
+.settings fieldset { border: 1px solid var(--line); border-radius: .5rem; margin: 1rem 0; padding: .5rem 1rem; }
+.settings label.inline { margin-right: 1.5rem; }
+.marks { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .1rem 1rem; }
+.about table.env { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; }
+.about .env th, .about .env td { border: 1px solid var(--line); padding: .25rem .5rem; text-align: left; vertical-align: top; }
+.about .env th[scope="row"] { width: 16rem; font-weight: normal; background: #f3f3ef; }
+.env-ok { color: var(--ok); }
+.env-ng { color: #7a5b00; font-weight: bold; }
+.doc { margin: .75rem 0; }
+.doc-text { white-space: pre-wrap; word-break: break-word; background: #fff; border: 1px solid var(--line); padding: .75rem; max-height: 60vh; overflow: auto; font-family: inherit; font-size: .95rem; }
+
+/* 見つけた中身（伏せずに出す。2026-12-10） */
+.found-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: .25rem 0 .5rem; padding: .4rem .6rem; border-left: 4px solid #b42318; background: #fff6f5; max-height: 20rem; overflow: auto; }
+.found-label { font-weight: bold; margin-right: .25rem; }
+.where figure { margin: 0; }

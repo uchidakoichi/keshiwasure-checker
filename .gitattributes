@@ -1,0 +1,7 @@
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.jpg binary
+# 庁内PC へ写す base64 のテキストは、CRLF のまま置く（Raw の画面からそのまま写すため）
+pc/*.txt -text
+pc/restore.bat -text

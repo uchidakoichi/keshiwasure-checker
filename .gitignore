@@ -1,0 +1,26 @@
+# 依存・ビルド
+node_modules/
+dist/
+pack/
+coverage/
+
+# 整えたファイルの出力先・手元の確認用
+out/
+*_整え済み.*
+local/
+
+# 手元の設定・記録・ログ
+settings.json
+settings.json.bak
+*.local.json
+logs/
+*.log
+
+# 秘密情報
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

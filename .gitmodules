@@ -1,0 +1,3 @@
+[submodule "vendor/omamori"]
+	path = vendor/omamori
+	url = https://github.com/kazunari-kamide/pdf-prepublish-check
